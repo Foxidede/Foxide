@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kabar Bahagia - Pernikahan Kami</title>
+    <!-- Google Fonts Estetik -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #f4f6f3; /* Sage/Off-white premium */
+            --primary-color: #3d4a3e; /* Sage Green Gelap */
+            --text-color: #2c3531;
+            --accent-color: #c5a059; /* Emas Muted */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            /* Mencegah goyangan layar bawaan browser HP saat di-swipe */
+            touch-action: none; 
+        }
+
+        /* Wadah Utama Ukuran HP */
+        .presentation-container {
+            max-width: 450px;
+            width: 100%;
+            height: 90vh;
+            max-height: 750px;
+            background: #ffffff;
+            border-radius: 4px;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.03);
+            border: 1px solid rgba(61, 74, 62, 0.06);
+            margin: 20px;
+            position: relative;
+            overflow: hidden;
+            
+            /* Background Elegan Motif Daun Emas Samar */
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M10,20 C30,10 50,40 40,60 C30,80 10,70 10,20 Z M80,90 C100,80 110,110 100,120 C90,130 70,110 80,90 Z' fill='none' stroke='%23c5a059' stroke-width='0.3' stroke-opacity='0.15'/%3E%3Cpath d='M0,100 C20,90 40,120 30,130 C20,140 0,120 0,100 Z M90,10 C110,0 120,30 110,40 C100,50 80,30 90,10 Z' fill='none' stroke='%233d4a3e' stroke-width='0.3' stroke-opacity='0.1'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+        }
+
+        /* Transisi Sinematik Vertikal */
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 40px 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: transparent; 
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(40px); 
+            transition: transform 1.5s cubic-bezier(0.25, 1, 0.3, 1), opacity 1.5s ease;
+        }
+
+        .slide.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0); 
+        }
+
+        /* Jika slide sudah lewat (scrolled up) */
+        .slide.scrolled-up {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-40px);
+        }
+
+        .slide-cover::before {
+            content: "";
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            border: 1px solid rgba(197, 160, 89, 0.2);
+            pointer-events: none;
+        }
+
+        .badge {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent-color);
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.3rem; 
+            color: var(--primary-color);
+            line-height: 1.3;
+            font-weight: 400;
+        }
+
+        .divider {
+            width: 40px;
+            height: 1px;
+            background-color: var(--accent-color);
+            margin: 25px auto;
+        }
+
+        p {
+            font-size: 0.85rem;
+            font-weight: 300;
+            color: #444;
+            margin-bottom: 15px;
+            text-align: justify;
+            text-justify: inter-word;
+        }
+
+        p.closing {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.4rem;
+            text-align: center;
+            color: var(--primary-color);
+        }
+
+        .wedding-photo {
+            width: 100%;
+            height: auto;
+            max-height: 220px;
+            object-fit: cover;
+            margin-bottom: 20px;
+            filter: grayscale(10%);
+            border: 4px solid white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        /* Tombol Utama Buka Undangan */
+        .btn-nav-main {
+            padding: 12px 30px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 2px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            z-index: 10;
+        }
+
+        .btn-nav-main:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-1px);
+        }
+
+        /* Modifikasi Tampilan Cusdis */
+        .cusdis-wrapper-container {
+            width: 100%;
+            max-height: 240px;
+            overflow-y: auto;
+            text-align: left;
+            margin-top: 15px;
+            padding-right: 5px;
+        }
+
+        #cusdis_thread iframe {
+            width: 100% !important;
+        }
+        
+        /* Tombol Musik Melayang */
+        #musicToggle {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 45px;
+            height: 45px;
+            background-color: #ffffff;
+            color: var(--primary-color);
+            border: 1px solid rgba(0,0,0,0.05);
+            border-radius: 50%;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            z-index: 9999;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Tanda Petunjuk Scroll Halus di Bagian Bawah */
+        .scroll-hint {
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            margin-top: 15px;
+            opacity: 0.6;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-5px); }
+            60% { transform: translateY(-2px); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PEMUTAR AUDIO -->
+    <audio id="weddingMusic" loop>
+        <source src="https://img.naijapals.com/38597/n797134c3e42371bb4979a462eb2f042a-a4983e3fdc7bb2ec322ef35ad85a3f20.mp3" type="audio/mpeg" type="audio/mpeg">
+    </audio>
+    <button id="musicToggle" onclick="toggleMusic()">🎵</button>
+
+    <!-- CONTAINER UTAMA -->
+    <div class="presentation-container" id="mainContainer">
+        
+        <!-- SLIDE 1: PEMBUKAAAN -->
+        <div class="slide slide-cover active" id="slide0">
+            <span class="badge">The Wedding Of</span>
+            <h1>Yericko Cahyadi <br>&<br> Veliana Bernadeta Gambe</h1>
+            <div class="divider"></div>
+            <p style="text-align: center; color: #666; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase;">Kabar Bahagia Pernikahan</p>
+            <button class="btn-nav-main" onclick="bukaUndanganPertama()">✉ Buka Undangan</button>
+        </div>
+
+        <!-- SLIDE 2: ISI BERITA -->
+        <div class="slide" id="slide1">
+            <span class="badge">Kabar Bahagia</span>
+            <img src="foto-pernikahan.jpg" alt="Foto Mempelai" class="wedding-photo">
+            
+            <p>Halo Teman-teman dan Keluarga sekalian,</p>
+            <p>Melalui halaman digital ini, dengan penuh rasa syukur kami ingin membagikan kabar bahagia bahwa kami akan resmi melangsungkan pernikahan pada tanggal 13 Juni 2026.</p>
+            <p>Mengingat satu dan lain hal, kami memutuskan melaksanakan prosesi pernikahan ini secara tertutup (<i>intimate wedding</i>) yang hanya dihadiri oleh keluarga inti demi kenyamanan dan kekhidmatan acara.</p>
+            
+            <div class="scroll-hint">GULIR KE BAWAH ↓</div>
+        </div>
+
+        <!-- SLIDE 3: PENUTUP & SERVING CUSDIS DATABASE -->
+        <div class="slide" id="slide2">
+            <p>Kami memohon maaf karena belum dapat mengundang Anda semua merayakannya secara langsung. Kiranya doa restu tulus dari jauh sudah sangat melengkapi kebahagiaan kami.</p>
+            <p class="closing">Terima Kasih</p>
+            <div class="divider" style="margin: 10px auto;"></div>
+
+            <!-- INTEGRASI UTUH KODE CUSDIS ANDA -->
+            <div class="cusdis-wrapper-container" id="cusdisContainer">
+                <div id="cusdis_thread"
+  data-host="https://cusdis.com"
+  data-app-id="0d5ea32a-7b07-4dee-aa53-973ff64bbb8b"
+  data-page-id="{{ PAGE_ID }}"
+  data-page-url="{{ PAGE_URL }}"
+  data-page-title="{{ PAGE_TITLE }}"
+></div>
+<script async defer src="https://cusdis.com/js/cusdis.es.js"></script>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT DETEKSI SCROLL & SWIPE SINEMATIK -->
+    <script>
+        const music = document.getElementById('weddingMusic');
+        const musicBtn = document.getElementById('musicToggle');
+        
+        let currentSlideIndex = 0;
+        const totalSlides = 3;
+        let isTransitioning = false;
+        let isOpened = false; // Mengunci scroll sebelum tombol "Buka Undangan" diklik
+
+        // Fungsi khusus klik awal untuk memicu musik resmi
+        function bukaUndanganPertama() {
+            isOpened = true;
+            changeSlide(0, 1);
+            musicBtn.style.display = 'flex';
+            music.play().catch(error => console.log("Autoplay ditahan browser"));
+        }
+
+        // Fungsi utama perpindahan slide vertikal
+        function changeSlide(currentId, nextId) {
+            if (isTransitioning) return;
+            isTransitioning = true;
+
+            const currentSlide = document.getElementById(`slide${currentId}`);
+            const nextSlide = document.getElementById(`slide${nextId}`);
+
+            // Mengatur efek kelas CSS
+            if (nextId > currentId) {
+                currentSlide.classList.remove('active');
+                currentSlide.classList.add('scrolled-up');
+            } else {
+                currentSlide.classList.remove('active');
+                nextSlide.classList.remove('scrolled-up');
+            }
+
+            setTimeout(() => {
+                nextSlide.classList.add('active');
+                currentSlideIndex = nextId;
+                isTransitioning = false;
+            }, 50);
+        }
+
+        // 1. DETEKSI SCROLL (MOUSE / LAPTOP TRACKPAD)
+        window.addEventListener('wheel', (e) => {
+            if (!isOpened || isTransitioning) return;
+            
+            // Pengecualian: Jika pengguna sedang melakukan scroll di dalam kotak komentar Cusdis, jangan pindahkan slide
+            const cusdisBox = document.getElementById('cusdisContainer');
+            if (cusdisBox.contains(e.target) && cusdisBox.scrollHeight > cusdisBox.clientHeight) {
+                return; 
+            }
+
+            if (e.deltaY > 20 && currentSlideIndex < totalSlides - 1) {
+                // Scroll ke Bawah -> Pindah ke slide berikutnya
+                changeSlide(currentSlideIndex, currentSlideIndex + 1);
+            } else if (e.deltaY < -20 && currentSlideIndex > 1) {
+                // Scroll ke Atas -> Kembali ke slide sebelumnya (Dikunci agar tidak bisa kembali ke cover slide 0)
+                changeSlide(currentSlideIndex, currentSlideIndex - 1);
+            }
+        });
+
+        // 2. DETEKSI SWIPE SENTUHAN JARI (MOBILE / SMARTPHONE)
+        let touchStartY = 0;
+        let touchEndY = 0;
+
+        window.addEventListener('touchstart', (e) => {
+            touchStartY = e.changedTouches[0].screenY;
+        }, { passive: true });
+
+        window.addEventListener('touchend', (e) => {
+            if (!isOpened || isTransitioning) return;
+
+            // Pengecualian serupa untuk area kotak komentar ponsel
+            const cusdisBox = document.getElementById('cusdisContainer');
+            if (cusdisBox.contains(e.target)) {
+                return;
+            }
+
+            touchEndY = e.changedTouches[0].screenY;
+            handleSwipeGesture();
+        }, { passive: true });
+
+        function handleSwipeGesture() {
+            const swipeDistance = touchStartY - touchEndY;
+            
+            if (swipeDistance > 40 && currentSlideIndex < totalSlides - 1) {
+                // Swipe ke atas (gerakan menarik layar ke atas) -> Pindah ke slide bawah
+                changeSlide(currentSlideIndex, currentSlideIndex + 1);
+            } else if (swipeDistance < -40 && currentSlideIndex > 1) {
+                // Swipe ke bawah (gerakan menarik layar ke bawah) -> Kembali ke slide atas
+                changeSlide(currentSlideIndex, currentSlideIndex - 1);
+            }
+        }
+
+        // Fungsi On/Off Musik manual
+        function toggleMusic() {
+            if (music.paused) {
+                music.play();
+                musicBtn.innerHTML = "🎵";
+            } else {
+                music.pause();
+                musicBtn.innerHTML = "🔇";
+            }
+        }
+    </script>
+</body>
+</html>
